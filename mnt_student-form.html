@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Olympiad Weekly Check-In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0891b2;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f97316;
+            --danger: #ef4444;
+            --bg-gradient-start: #f0f9ff;
+            --bg-gradient-end: #e0f2fe;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --input-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        .dark {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #22d3ee;
+            --accent: #fbbf24;
+            --bg-gradient-start: #0f172a;
+            --bg-gradient-end: #1e293b;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border: #334155;
+            --input-bg: #0f172a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: shimmer 15s linear infinite;
+        }
+        @keyframes shimmer { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        .header h1 i { color: var(--accent); margin-right: 10px; }
+        .header p { color: rgba(255,255,255,0.9); margin-top: 10px; font-size: 1.1rem; position: relative; z-index: 1; }
+        .setup-banner {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .dark .setup-banner { background: linear-gradient(135deg, #78350f, #92400e); }
+        .setup-banner h3 { color: #92400e; margin-bottom: 10px; }
+        .dark .setup-banner h3 { color: #fde68a; }
+        .setup-banner p { color: #78350f; font-size: 0.95rem; }
+        .dark .setup-banner p { color: #fef3c7; }
+        .setup-banner code {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+        .section-icon {
+            width: 45px; height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+        .section-icon.blue { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); }
+        .section-icon.orange { background: linear-gradient(135deg, var(--warning) 0%, var(--accent) 100%); }
+        .section-icon.green { background: linear-gradient(135deg, var(--success) 0%, #34d399 100%); }
+        .section-icon.purple { background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%); }
+        .section-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; }
+        .form-group { margin-bottom: 22px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.95rem; }
+        .form-label .required { color: var(--danger); margin-left: 3px; }
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        .form-textarea { min-height: 100px; resize: vertical; }
+        .form-textarea.small { min-height: 60px; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 12px; }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            background: var(--input-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 180px;
+        }
+        .checkbox-item:hover { border-color: var(--primary); }
+        .checkbox-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+        .checkbox-item.checked { border-color: var(--primary); background: rgba(37, 99, 235, 0.1); }
+        .radio-group { display: flex; flex-wrap: wrap; gap: 12px; }
+        .radio-item { flex: 1; min-width: 120px; }
+        .radio-item input[type="radio"] { display: none; }
+        .radio-item label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 20px;
+            background: var(--input-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .radio-item input[type="radio"]:checked + label {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+        .radio-item label:hover { border-color: var(--primary); }
+        .slider-container { display: flex; gap: 10px; }
+        .confidence-btn {
+            flex: 1;
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--input-bg);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+        .confidence-btn:hover { transform: translateY(-2px); }
+        .confidence-btn.selected { color: white; border-color: transparent; }
+        .confidence-btn[data-value="1"].selected { background: linear-gradient(135deg, #ef4444, #f87171); }
+        .confidence-btn[data-value="2"].selected { background: linear-gradient(135deg, #f97316, #fb923c); }
+        .confidence-btn[data-value="3"].selected { background: linear-gradient(135deg, #eab308, #facc15); }
+        .confidence-btn[data-value="4"].selected { background: linear-gradient(135deg, #22c55e, #4ade80); }
+        .confidence-btn[data-value="5"].selected { background: linear-gradient(135deg, #10b981, #34d399); }
+        .slider-labels { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; }
+        .meeting-card {
+            background: var(--input-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .meeting-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; font-weight: 600; color: var(--primary); }
+        .meeting-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .meeting-goals { margin-top: 15px; }
+        .submit-btn {
+            width: 100%;
+            padding: 18px 32px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4); }
+        .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        .submit-btn.loading .btn-text { display: none; }
+        .submit-btn .spinner { display: none; }
+        .submit-btn.loading .spinner { display: inline-block; }
+        .spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 16px 24px;
+            background: var(--success);
+            color: white;
+            border-radius: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+        .toast.active { transform: translateY(0); opacity: 1; }
+        .toast.error { background: var(--danger); }
+        .success-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .success-overlay.active { opacity: 1; visibility: visible; }
+        .success-modal {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 400px;
+            margin: 20px;
+        }
+        .success-icon {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, var(--success), #34d399);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin: 0 auto 20px;
+            animation: bounceIn 0.5s ease;
+        }
+        @keyframes bounceIn { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        .success-modal h2 { font-family: 'Space Grotesk', sans-serif; margin-bottom: 10px; }
+        .success-modal p { color: var(--text-secondary); margin-bottom: 25px; }
+        .success-modal button {
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .header { padding: 25px 15px; }
+            .card { padding: 20px; }
+            .checkbox-item { min-width: 100%; }
+            .meeting-inputs { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-flask"></i> Science Olympiad Weekly Check-In</h1>
+            <p>Track your progress, set goals, and excel together!</p>
+        </header>
+
+        <div class="setup-banner" id="setupBanner">
+            <h3><i class="fas fa-cog"></i> Setup Required</h3>
+            <p>Coach: Replace <code>YOUR_SCRIPT_URL</code> in the code with your Google Apps Script URL. See setup instructions.</p>
+        </div>
+
+        <form id="checkInForm">
+            <!-- Section 1: Basic Info -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon blue"><i class="fas fa-user"></i></div>
+                    <h2 class="section-title">Basic Information</h2>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Student Name(s) <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="studentName" placeholder="Enter student name(s)" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Event Name <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="eventName" placeholder="e.g., Anatomy, Bridge Building" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tutor Name</label>
+                        <input type="text" class="form-input" id="tutorName" placeholder="Enter tutor name (if any)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Progress & Study Methods -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon orange"><i class="fas fa-book-open"></i></div>
+                    <h2 class="section-title">Progress & Study Methods</h2>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Accomplishments Today <span class="required">*</span></label>
+                    <textarea class="form-textarea" id="accomplishments" placeholder="What did you accomplish during today's session?" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Study Methods Used</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item"><input type="checkbox" name="studyMethod" value="Practice Test"><span><i class="fas fa-file-alt"></i> Practice Test</span></label>
+                        <label class="checkbox-item"><input type="checkbox" name="studyMethod" value="Building/Testing"><span><i class="fas fa-tools"></i> Building/Testing</span></label>
+                        <label class="checkbox-item"><input type="checkbox" name="studyMethod" value="Organizing Binder/Notes"><span><i class="fas fa-folder-open"></i> Organizing Binder/Notes</span></label>
+                        <label class="checkbox-item"><input type="checkbox" name="studyMethod" value="Researching/Reading Wiki"><span><i class="fas fa-search"></i> Researching/Reading Wiki</span></label>
+                        <label class="checkbox-item"><input type="checkbox" name="studyMethod" value="Video Tutorials"><span><i class="fas fa-video"></i> Video Tutorials</span></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Last Week's Goal Status <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" name="goalStatus" id="accomplished" value="Accomplished" required>
+                            <label for="accomplished"><i class="fas fa-check-circle"></i> Accomplished</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="goalStatus" id="partially" value="Partially">
+                            <label for="partially"><i class="fas fa-minus-circle"></i> Partially</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" name="goalStatus" id="notStarted" value="Not Started">
+                            <label for="notStarted"><i class="fas fa-times-circle"></i> Not Started</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Goals for Next Week <span class="required">*</span></label>
+                    <textarea class="form-textarea" id="nextWeekGoals" placeholder="What do you want to accomplish by next week?" required></textarea>
+                </div>
+            </div>
+
+            <!-- Section 3: Independent Partner Meetings -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon green"><i class="fas fa-users"></i></div>
+                    <h2 class="section-title">Independent Partner Meetings</h2>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
+                    <i class="fas fa-info-circle"></i> Must schedule at least 1 hour of meeting time outside of team practice.
+                </p>
+                <div class="meeting-card">
+                    <div class="meeting-header"><i class="fas fa-calendar-alt"></i> Meeting 1</div>
+                    <div class="meeting-inputs">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Date & Time</label>
+                            <input type="text" class="form-input" id="meeting1DateTime" placeholder="e.g., Sat 3pm">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Location / Online</label>
+                            <input type="text" class="form-input" id="meeting1Location" placeholder="e.g., Library / Zoom">
+                        </div>
+                    </div>
+                    <div class="meeting-goals">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label"><i class="fas fa-bullseye"></i> Goals / Things to Do</label>
+                            <textarea class="form-textarea small" id="meeting1Goals" placeholder="What do you plan to accomplish?"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="meeting-card">
+                    <div class="meeting-header"><i class="fas fa-calendar-alt"></i> Meeting 2</div>
+                    <div class="meeting-inputs">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Date & Time</label>
+                            <input type="text" class="form-input" id="meeting2DateTime" placeholder="e.g., Sun 2pm">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Location / Online</label>
+                            <input type="text" class="form-input" id="meeting2Location" placeholder="e.g., Partner's house">
+                        </div>
+                    </div>
+                    <div class="meeting-goals">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label"><i class="fas fa-bullseye"></i> Goals / Things to Do</label>
+                            <textarea class="form-textarea small" id="meeting2Goals" placeholder="What do you plan to accomplish?"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="meeting-card">
+                    <div class="meeting-header"><i class="fas fa-calendar-alt"></i> Meeting 3</div>
+                    <div class="meeting-inputs">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Date & Time</label>
+                            <input type="text" class="form-input" id="meeting3DateTime" placeholder="e.g., Wed 6pm">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Location / Online</label>
+                            <input type="text" class="form-input" id="meeting3Location" placeholder="e.g., Discord call">
+                        </div>
+                    </div>
+                    <div class="meeting-goals">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label"><i class="fas fa-bullseye"></i> Goals / Things to Do</label>
+                            <textarea class="form-textarea small" id="meeting3Goals" placeholder="What do you plan to accomplish?"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Total Estimated Independent Hours This Week <span class="required">*</span></label>
+                    <input type="number" class="form-input" id="totalHours" placeholder="Should be 5+ hours" min="0" max="40" required>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;"><i class="fas fa-clock"></i> Target: 5+ hours per week</p>
+                </div>
+            </div>
+
+            <!-- Section 4: Confidence & Needs -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon purple"><i class="fas fa-star"></i></div>
+                    <h2 class="section-title">Confidence & Needs</h2>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confidence Level <span class="required">*</span></label>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 12px;">How confident are you in placing Top 25% in the next competition?</p>
+                    <div class="slider-container">
+                        <button type="button" class="confidence-btn" data-value="1">1</button>
+                        <button type="button" class="confidence-btn" data-value="2">2</button>
+                        <button type="button" class="confidence-btn" data-value="3">3</button>
+                        <button type="button" class="confidence-btn" data-value="4">4</button>
+                        <button type="button" class="confidence-btn" data-value="5">5</button>
+                    </div>
+                    <div class="slider-labels"><span>Not Confident</span><span>Very Confident</span></div>
+                    <input type="hidden" id="confidenceLevel" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Specific Roadblocks</label>
+                    <textarea class="form-textarea" id="roadblocks" placeholder="What is the #1 thing slowing you down?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Extra Materials Needed</label>
+                    <textarea class="form-textarea" id="materialsNeeded" placeholder="Any resources, equipment, or materials you need?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Anything Else to Add?</label>
+                    <textarea class="form-textarea" id="additionalNotes" placeholder="Any other comments, questions, or concerns..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span class="btn-text"><i class="fas fa-paper-plane"></i> Submit Check-In</span>
+                <span class="spinner"></span>
+            </button>
+        </form>
+    </div>
+
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-modal">
+            <div class="success-icon"><i class="fas fa-check"></i></div>
+            <h2>Submitted!</h2>
+            <p>Your check-in has been sent to your coach. Great job staying on track!</p>
+            <button onclick="location.reload()">Submit Another</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <script>
+        // ============================================
+        // COACH: REPLACE THIS URL WITH YOUR GOOGLE APPS SCRIPT URL
+        // ============================================
+        const SCRIPT_URL = https://script.google.com/macros/s/AKfycbzBj7lqpJHXD3ZWO_uencc-q1KeL8_nNG-Uqvu3Mh77NxaP7JyJP0H07iRh-UMzqNjN/exec;
+        // ============================================
+
+        // Dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            document.documentElement.classList.toggle('dark', e.matches);
+        });
+
+        // Hide setup banner if URL is configured
+        if (SCRIPT_URL !== 'YOUR_SCRIPT_URL') {
+            document.getElementById('setupBanner').style.display = 'none';
+        }
+
+        const form = document.getElementById('checkInForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        const successOverlay = document.getElementById('successOverlay');
+
+        // Confidence buttons
+        document.querySelectorAll('.confidence-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.confidence-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                document.getElementById('confidenceLevel').value = btn.dataset.value;
+            });
+        });
+
+        // Checkbox styling
+        document.querySelectorAll('.checkbox-item').forEach(item => {
+            const cb = item.querySelector('input[type="checkbox"]');
+            cb.addEventListener('change', () => item.classList.toggle('checked', cb.checked));
+        });
+
+        function showToast(message, isError = false) {
+            toastMessage.textContent = message;
+            toast.classList.toggle('error', isError);
+            toast.classList.add('active');
+            setTimeout(() => toast.classList.remove('active'), 4000);
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!document.getElementById('confidenceLevel').value) {
+                showToast('Please select a confidence level', true);
+                return;
+            }
+
+            if (SCRIPT_URL === 'YOUR_SCRIPT_URL') {
+                showToast('Setup required: Coach needs to configure the script URL', true);
+                return;
+            }
+
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            const studyMethods = [];
+            document.querySelectorAll('input[name="studyMethod"]:checked').forEach(cb => studyMethods.push(cb.value));
+
+            const data = {
+                timestamp: new Date().toISOString(),
+                studentName: document.getElementById('studentName').value.trim(),
+                eventName: document.getElementById('eventName').value.trim(),
+                tutorName: document.getElementById('tutorName').value.trim(),
+                accomplishments: document.getElementById('accomplishments').value.trim(),
+                studyMethods: studyMethods.join(', '),
+                goalStatus: document.querySelector('input[name="goalStatus"]:checked').value,
+                nextWeekGoals: document.getElementById('nextWeekGoals').value.trim(),
+                meeting1DateTime: document.getElementById('meeting1DateTime').value.trim(),
+                meeting1Location: document.getElementById('meeting1Location').value.trim(),
+                meeting1Goals: document.getElementById('meeting1Goals').value.trim(),
+                meeting2DateTime: document.getElementById('meeting2DateTime').value.trim(),
+                meeting2Location: document.getElementById('meeting2Location').value.trim(),
+                meeting2Goals: document.getElementById('meeting2Goals').value.trim(),
+                meeting3DateTime: document.getElementById('meeting3DateTime').value.trim(),
+                meeting3Location: document.getElementById('meeting3Location').value.trim(),
+                meeting3Goals: document.getElementById('meeting3Goals').value.trim(),
+                totalHours: document.getElementById('totalHours').value,
+                confidenceLevel: document.getElementById('confidenceLevel').value,
+                roadblocks: document.getElementById('roadblocks').value.trim(),
+                materialsNeeded: document.getElementById('materialsNeeded').value.trim(),
+                additionalNotes: document.getElementById('additionalNotes').value.trim()
+            };
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                // no-cors means we can't read response, but if no error, assume success
+                successOverlay.classList.add('active');
+            } catch (error) {
+                showToast('Failed to submit. Please try again.', true);
+                console.error('Submit error:', error);
+            } finally {
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
